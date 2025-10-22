@@ -226,13 +226,13 @@ class FinanceDataImporter extends Command
                 ->Count();
 
             $Agent_Pre_Paid = $detailOrders
-                ->where('order_placed_method', 'SoundHoundAgent')
+                ->whereIn('order_placed_method', ['SoundHoundAgent','CallCenterAgent'])
                 ->where('order_fulfilled_method', 'Delivery')
                 ->where('royalty_obligation', '!=', 0)
                 ->Count();
 
             $Agent_Pay_In_Store = $detailOrders
-                ->where('order_placed_method', 'SoundHoundAgent')
+                ->whereIn('order_placed_method', ['SoundHoundAgent','CallCenterAgent'])
                 ->whereIn('order_fulfilled_method', ['Register', 'Drive-Thru'])
                 ->where('royalty_obligation', '!=', 0)
                 ->Count();

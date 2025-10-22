@@ -97,7 +97,7 @@ class ImportFinalSummaryCommand extends Command
             $customerCount    = $orderRows->sum('customer_count');
 
             $phoneSales       = $orderRows->where('order_placed_method', 'Phone')->sum('royalty_obligation');
-            $callCenterSales  = $orderRows->where('order_placed_method', 'SoundHoundAgent')->sum('royalty_obligation');
+            $callCenterSales  = $orderRows->whereIn('order_placed_method', ['SoundHoundAgent','CallCenterAgent'])->sum('royalty_obligation');
             $driveThruSales   = $orderRows->where('order_placed_method', 'Drive Thru')->sum('royalty_obligation');
             $websiteSales     = $orderRows->where('order_placed_method', 'Website')->sum('royalty_obligation');
             $mobileSales      = $orderRows->where('order_placed_method', 'Mobile')->sum('royalty_obligation');

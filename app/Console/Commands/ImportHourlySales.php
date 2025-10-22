@@ -110,7 +110,7 @@ class ImportHourlySales extends Command
                         [
                             'total_sales'        => $hourOrders->sum('royalty_obligation'),
                             'phone_sales'        => $hourOrders->where('order_placed_method', 'Phone')->sum('royalty_obligation'),
-                            'call_center_sales'  => $hourOrders->where('order_placed_method', 'SoundHoundAgent')->sum('royalty_obligation'),
+                            'call_center_sales'  => $hourOrders->whereIn('order_placed_method', ['SoundHoundAgent','CallCenterAgent'])->sum('royalty_obligation'),
                             'drive_thru_sales'   => $hourOrders->where('order_placed_method', 'Drive Thru')->sum('royalty_obligation'),
                             'website_sales'      => $hourOrders->where('order_placed_method', 'Website')->sum('royalty_obligation'),
                             'mobile_sales'       => $hourOrders->where('order_placed_method', 'Mobile')->sum('royalty_obligation'),
